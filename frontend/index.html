@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriSetu Web - Multi-Role Cyber-Physical Mandi Grid | SIH 2026</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- External CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/main.css" />
+  <style>
+    /* Strict Zero-Emoji Professional Government Styling */
+    .gov-tri-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #FF9933 0%, #FFFFFF 50%, #138808 100%);
+    }
+    .phone-frame {
+      border: 10px solid #1E293B;
+      border-radius: 36px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      background: #0F172A;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-['Inter'] selection:bg-emerald-600 selection:text-white">
+
+  <!-- Top Tricolor Ribbon -->
+  <div class="gov-tri-bar"></div>
+
+  <!-- Master Government Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Brand & Title -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-lg bg-emerald-800 flex items-center justify-center font-black text-white text-base tracking-tighter shadow">
+          AGRI
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-xl font-extrabold tracking-tight text-emerald-900">AgriSetu <span class="text-amber-700 font-bold">Web</span></h1>
+            <span class="px-2 py-0.5 text-[10px] font-extrabold bg-amber-100 text-amber-900 rounded-full border border-amber-300 shadow-sm uppercase tracking-wide">
+              SIH 2026 • PS 26032
+            </span>
+          </div>
+          <p id="txtGovtSub" class="text-xs text-slate-500 font-medium">Department of Consumer Affairs (DoCA) • Ministry of Consumer Affairs, Food &amp; Public Distribution</p>
+        </div>
+      </div>
+
+      <!-- Controls & Live IST Clock -->
+      <div class="flex items-center space-x-2.5 text-xs">
+        <div class="hidden sm:flex items-center space-x-1.5 px-3 py-1 bg-slate-100 text-slate-700 rounded-full font-mono text-[11px] border border-slate-200">
+          <span class="text-slate-400">[TIME]</span>
+          <span id="liveIstClock">19:55:00 IST</span>
+        </div>
+
+        <div class="flex items-center space-x-1.5 px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-300 rounded-full font-bold text-[11px]">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>PORT 8006 • ONLINE</span>
+        </div>
+
+        <!-- 45-Second Automated Jury Tour Button -->
+        <button id="btnJuryTour" class="px-3 py-1.5 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-bold rounded-lg shadow transition flex items-center gap-1.5 text-xs">
+          <span>[RUN]</span> 45s Jury Demo Tour
+        </button>
+
+        <!-- Bilingual Toggle -->
+        <button id="btnLangToggle" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded border border-slate-300 transition text-xs">
+          हिन्दी / HI
+        </button>
+      </div>
+    </div>
+
+    <!-- Master Role Navigation Bar -->
+    <nav class="bg-slate-100 border-t border-slate-200 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 flex space-x-1 text-xs font-bold whitespace-nowrap uppercase tracking-wider">
+        <button data-tab="kisan" class="tab-btn px-4 py-2.5 border-b-2 border-emerald-600 text-emerald-800 font-bold transition flex items-center gap-1.5">
+          <span>[KISAN PORTAL]</span> Farmer Service
+        </button>
+        <button data-tab="officer" class="tab-btn px-4 py-2.5 text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <span>[MANDI OFFICER]</span> Weighbridge &amp; Staff
+        </button>
+        <button data-tab="warroom" class="tab-btn px-4 py-2.5 text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <span>[ADMIN WAR ROOM]</span> State &amp; District Command
+        </button>
+        <button data-tab="gate" class="tab-btn px-4 py-2.5 text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <span>[GATE &amp; BOOM]</span> Barrier Terminal
+        </button>
+        <button data-tab="weighbridge" class="tab-btn px-4 py-2.5 text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <span>[WEIGHBRIDGE]</span> RS-232 Telemetry
+        </button>
+        <button data-tab="3d" class="tab-btn px-4 py-2.5 text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <span>[3D TWIN]</span> Yard Spatial
+        </button>
+        <button data-tab="radar" class="tab-btn px-4 py-2.5 text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <span>[GIS RADAR]</span> National Grid
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Jury Tour Notification Banner (Floating) -->
+  <div id="juryTourBanner" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-6 py-3 rounded-xl shadow-2xl border-2 border-amber-400 flex items-center space-x-4 max-w-xl">
+    <div class="w-3 h-3 rounded-full bg-amber-400 animate-ping"></div>
+    <div class="flex-1 text-xs">
+      <b id="juryTourStepTitle" class="text-amber-300 font-bold text-sm block">Jury Evaluation Tour Active</b>
+      <span id="juryTourStepDesc" class="text-slate-300">Demonstrating Stage 1: Bhulekh Cadastral Land Verification...</span>
+    </div>
+    <button id="btnStopJuryTour" class="px-2.5 py-1 bg-red-600 hover:bg-red-700 text-white font-bold rounded text-xs">Stop</button>
+  </div>
+
+  <!-- Master Content Area -->
+  <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
+
+    <!-- ==================== TAB 1: KISAN SEVA PORTAL ==================== -->
+    <section id="tab-kisan" class="tab-pane">
+      
+      <!-- Quick Demo Preset Buttons Bar for Judges -->
+      <div class="mb-5 p-3 bg-amber-50 border border-amber-200 rounded-xl flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold text-amber-900 uppercase">[JURY PRESET SCENARIOS]:</span>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+          <button id="presetStandard" class="px-3 py-1 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 rounded shadow-sm transition">
+            1. Standard Lot (Balwinder Singh • 25 Q Wheat • Passes)
+          </button>
+          <button id="presetCartel" class="px-3 py-1 bg-red-100 hover:bg-red-200 text-red-900 border border-red-300 rounded shadow-sm transition">
+            2. Cartel Over-Quota (210 Q • Blocked 403)
+          </button>
+          <button id="presetPaddy" class="px-3 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 rounded shadow-sm transition">
+            3. South India Paddy (Venkata Reddy • 45 Q)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Col: Dynamic Farmer Profile & Booking Form (Col 8) -->
+        <div class="lg:col-span-8 space-y-6">
+          
+          <!-- Card 1: Dynamic Farmer Identity -->
+          <div class="glass-card p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+            <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+              <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wide">
+                [STAGE 1] Dynamic Farmer Identification &amp; State RoR Linkage
+              </h2>
+              <button id="btnRandomizeFarmer" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs rounded border border-slate-300 transition flex items-center gap-1">
+                <span>[RANDOMIZE]</span> Generate Indian Profile
+              </button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">No hardcoded profiles. Change farmer name, mobile, and state below to watch the cadastral land record dynamically synthesize.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div>
+                <label class="font-semibold text-slate-600 block mb-1">Farmer Full Name</label>
+                <input type="text" id="farmerNameInput" value="Balwinder Singh" class="w-full p-2 border border-slate-300 rounded font-bold text-slate-900" placeholder="e.g. Ramesh Patel" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-600 block mb-1">Mobile Number (Aadhaar Linked)</label>
+                <input type="text" id="farmerMobileInput" value="9876512340" class="w-full p-2 border border-slate-300 rounded font-mono font-bold text-slate-900" placeholder="10-digit mobile" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-600 block mb-1">State Jurisdiction</label>
+                <select id="farmerStateSelect" class="w-full p-2 border border-slate-300 rounded bg-white font-medium">
+                  <option value="Punjab" selected>Punjab (PLRS Khewat)</option>
+                  <option value="Haryana">Haryana (Jamabandi Murabba)</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh (UP Bhulekh Khasra)</option>
+                  <option value="Madhya Pradesh">Madhya Pradesh (MP Bhu-Abhilekh)</option>
+                  <option value="Maharashtra">Maharashtra (7/12 Satbara Gut)</option>
+                  <option value="Rajasthan">Rajasthan (Apna Khata)</option>
+                  <option value="Bihar">Bihar (Bihar Bhumi Khatian)</option>
+                  <option value="Andhra Pradesh">Andhra Pradesh (Meebhoomi)</option>
+                  <option value="West Bengal">West Bengal (Banglarbhumi)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-xs">
+              <div>
+                <label class="font-semibold text-slate-600 block mb-1">District / Tehsil</label>
+                <input type="text" id="farmerDistrictInput" value="Ludhiana" class="w-full p-2 border border-slate-300 rounded text-slate-900 font-medium" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-600 block mb-1">Village / Gram Panchayat</label>
+                <input type="text" id="farmerVillageInput" value="Samrala" class="w-full p-2 border border-slate-300 rounded text-slate-900 font-medium" />
+              </div>
+            </div>
+
+            <!-- Dynamic State Land Record Generator Field -->
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <label id="landRecordLabel" class="text-xs font-bold text-emerald-800 block mb-1 uppercase tracking-wider">Khewat / Khatoni Number (PLRS)</label>
+              <div class="flex gap-2">
+                <input type="text" id="farmerKhasraInput" value="PB-LDH-412/3" class="flex-1 text-xs p-2 border border-slate-300 rounded font-mono font-bold uppercase bg-slate-50" readonly />
+                <button id="btnVerifyKhasra" class="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs rounded transition shadow">
+                  [VERIFY STATUTORY CAP]
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Verification Result -->
+            <div id="khasraResultCard" class="hidden mt-3"></div>
+          </div>
+
+          <!-- Card 2: Smart Slot Booking Form -->
+          <div class="glass-card p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+            <h2 class="text-sm font-bold text-slate-900 mb-3 uppercase tracking-wide">
+              [STAGE 2] Erlang-C Queue Slot Allocation (Kendall M/M/c)
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <div>
+                <label class="font-semibold text-slate-600 block mb-1">Commodity / Crop</label>
+                <select id="slotCropSelect" class="w-full p-2 border border-slate-300 rounded bg-white font-medium">
+                  <option value="wheat">Wheat (MSP INR 2,275/Q)</option>
+                  <option value="paddy">Paddy (MSP INR 2,320/Q)</option>
+                  <option value="mustard">Mustard (MSP INR 5,650/Q)</option>
+                  <option value="cotton">Cotton (MSP INR 7,121/Q)</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-semibold text-slate-600 block mb-1">Declared Quantity (Quintals)</label>
+                <input type="number" id="slotQtyInput" value="25.0" step="0.5" class="w-full p-2 border border-slate-300 rounded font-bold text-slate-900" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-600 block mb-1">Destination APMC Mandi</label>
+                <select id="slotMandiSelect" class="w-full p-2 border border-slate-300 rounded bg-white font-medium">
+                  <option value="MANDI-PB-001">Khanna Grain Market (Punjab)</option>
+                  <option value="MANDI-HR-001">Karnal Central APMC (Haryana)</option>
+                  <option value="MANDI-UP-001">Hapur Agro Mandi (Uttar Pradesh)</option>
+                  <option value="MANDI-MP-001">Indore Choithram Mandi (Madhya Pradesh)</option>
+                  <option value="MANDI-MH-001">Nashik Lasalgaon APMC (Maharashtra)</option>
+                  <option value="MANDI-RJ-001">Kota APMC Hub (Rajasthan)</option>
+                  <option value="MANDI-AP-001">Guntur Commercial Yard (Andhra Pradesh)</option>
+                </select>
+              </div>
+            </div>
+
+            <button id="btnBookSlot" class="mt-4 w-full py-3 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow">
+              [BOOK TIME-SLOTTED MANDI PASS]
+            </button>
+          </div>
+
+          <!-- Boarding Pass Token Card (Revealed on Booking) -->
+          <div id="boardingPassCard" class="hidden p-5 bg-gradient-to-br from-emerald-900 to-slate-900 text-white rounded-2xl shadow-xl border border-emerald-500/30">
+            <div class="flex justify-between items-center border-b border-emerald-800/80 pb-3 mb-4">
+              <div>
+                <span class="text-[10px] font-mono text-emerald-400 font-bold tracking-widest uppercase">SMART APMC TOLL PASS</span>
+                <div id="passTokenDisplay" class="text-xl font-black tracking-tight font-mono text-amber-400">TKN-PB001-20260915-0018</div>
+              </div>
+              <span class="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded-full text-xs font-bold font-mono">AUTHORIZED</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
+              <div>
+                <span class="text-slate-400 block text-[10px]">TIME WINDOW</span>
+                <b id="passWindowDisplay" class="text-white text-sm">08:00 - 09:00</b>
+              </div>
+              <div>
+                <span class="text-slate-400 block text-[10px]">DESTINATION</span>
+                <b id="passMandiDisplay" class="text-white text-sm">Khanna Mandi</b>
+              </div>
+              <div>
+                <span class="text-slate-400 block text-[10px]">ESTIMATED WAIT</span>
+                <b id="passEtaDisplay" class="text-emerald-300 text-sm">14 mins</b>
+              </div>
+              <div>
+                <span class="text-slate-400 block text-[10px]">QUEUE HEADWAY</span>
+                <b id="passHeadwayDisplay" class="text-amber-300 text-sm">#1 in line</b>
+              </div>
+            </div>
+          </div>
+
+          <!-- DBT Progress Card -->
+          <div id="dbtProgressCard" class="hidden glass-card p-5 bg-white border border-slate-200 rounded-2xl shadow-sm text-xs">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="font-bold text-slate-800 uppercase">[STAGE 6] PFMS Direct Benefit Transfer (DBT) Tracker</h3>
+              <button id="btnAdvanceDBT" class="px-2.5 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 font-bold rounded text-[11px] transition">
+                [ADVANCE DBT STAGE]
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200 font-mono">
+              <div>Amount: <b id="dbtAmountDisplay" class="text-emerald-800 text-sm font-bold">INR 56,875</b></div>
+              <div>Status: <b id="dbtStageDisplay" class="text-amber-800 font-bold">SANCTIONED</b></div>
+              <div>UTR: <b id="dbtUtrDisplay" class="text-slate-700">PFMS202684920153</b></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Col: Unified Farmer Smartphone Simulator (WhatsApp Bot, 1800 Voice Calling, SMS Inbox) (Col 4) -->
+        <div class="lg:col-span-4">
+          <div class="sticky top-20">
+            <div class="flex items-center justify-between mb-2 px-1">
+              <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">[FARMER SMARTPHONE SIMULATOR]</span>
+              <span class="text-[10px] font-mono text-emerald-600 font-semibold">ALL-IN-ONE DEVICE</span>
+            </div>
+
+            <!-- Virtual Smartphone Frame -->
+            <div id="virtualPhoneFrame" class="phone-frame w-full max-w-[360px] mx-auto p-3.5 transition duration-300 bg-slate-950 border-4 border-slate-800 rounded-[40px] shadow-2xl">
+              
+              <!-- Dynamic Island & Speaker Notch -->
+              <div class="flex justify-center mb-2.5">
+                <div class="w-24 h-4 bg-slate-900 rounded-full flex items-center justify-center space-x-2 border border-slate-800">
+                  <div class="w-2.5 h-2.5 rounded-full bg-slate-950 border border-slate-800"></div>
+                  <div class="w-7 h-1 bg-slate-800 rounded-full"></div>
+                </div>
+              </div>
+
+              <!-- Phone Status Bar -->
+              <div class="flex justify-between items-center text-[10px] text-slate-400 font-mono px-3 mb-2">
+                <span id="phoneLiveClock" class="font-bold text-white">19:55</span>
+                <span class="tracking-widest">VoLTE 5G</span>
+                <div class="flex items-center gap-1">
+                  <span>98%</span>
+                  <div class="w-4 h-2 border border-slate-400 rounded-sm p-0.5 flex items-center">
+                    <div class="w-full h-full bg-emerald-400 rounded-2xs"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phone In-Device App Switcher Bar -->
+              <div class="grid grid-cols-3 gap-1 bg-slate-900 p-1 rounded-xl mb-2.5 text-[11px] font-bold border border-slate-800 text-center">
+                <button id="phoneTabWa" class="py-1.5 px-2 rounded-lg bg-slate-700 text-white transition flex items-center justify-center gap-1">
+                  <span>WhatsApp</span>
+                </button>
+                <button id="phoneTabCall" class="py-1.5 px-2 rounded-lg text-slate-400 hover:text-white transition flex items-center justify-center gap-1">
+                  <span>1800 Call</span>
+                </button>
+                <button id="phoneTabSms" class="py-1.5 px-2 rounded-lg text-slate-400 hover:text-white transition flex items-center justify-center gap-1 relative">
+                  <span>SMS</span>
+                  <span id="phoneSmsBadge" class="hidden px-1.5 py-0.2 bg-emerald-500 text-slate-950 rounded-full text-[9px] font-mono font-bold">0</span>
+                </button>
+              </div>
+
+              <!-- Phone App Screen Body Container -->
+              <div class="h-[520px] bg-slate-900 rounded-2xl overflow-hidden flex flex-col border border-slate-800">
+                
+                <!-- APP 1: WHATSAPP BOT PANE -->
+                <div id="phonePaneWa" class="flex-1 flex flex-col h-full">
+                  <!-- WhatsApp App Header -->
+                  <div class="bg-[#1f2c34] p-2.5 border-b border-slate-700 flex items-center justify-between text-white">
+                    <div class="flex items-center gap-2">
+                      <div class="w-7 h-7 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-xs">AS</div>
+                      <div>
+                        <div class="text-xs font-bold leading-tight flex items-center gap-1">
+                          AgriSetu Annadata
+                          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        </div>
+                        <div class="text-[9px] text-emerald-400 font-mono">Verified Government Bot • Online</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- WhatsApp Recommended Command Chips Bar -->
+                  <div class="bg-slate-950 p-2 border-b border-slate-800">
+                    <div class="text-[9px] font-mono text-slate-400 uppercase font-bold mb-1.5">Recommended Quick Commands:</div>
+                    <div class="flex flex-wrap gap-1.5">
+                      <button data-cmd="/book wheat 25" class="phone-wa-chip px-2 py-0.5 bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-800/60 rounded text-[10px] font-mono font-semibold transition">
+                        /book wheat 25
+                      </button>
+                      <button data-cmd="/status" class="phone-wa-chip px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 rounded text-[10px] font-mono font-semibold transition">
+                        /status
+                      </button>
+                      <button data-cmd="/jform" class="phone-wa-chip px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 rounded text-[10px] font-mono font-semibold transition">
+                        /jform
+                      </button>
+                      <button data-cmd="/dbt" class="phone-wa-chip px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 rounded text-[10px] font-mono font-semibold transition">
+                        /dbt
+                      </button>
+                      <button data-cmd="/call 1800" class="phone-wa-chip px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded text-[10px] font-mono font-semibold transition">
+                        /call 1800
+                      </button>
+                      <button data-cmd="/help" class="phone-wa-chip px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700 rounded text-[10px] font-mono transition">
+                        /help
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- WhatsApp Chat Message Feed -->
+                  <div id="phoneWaChatBody" class="flex-1 p-2.5 overflow-y-auto space-y-2 bg-[#0b141a]">
+                    <!-- Populated dynamically -->
+                  </div>
+
+                  <!-- WhatsApp Input Bar -->
+                  <div class="p-2 bg-[#1f2c34] border-t border-slate-700 flex gap-1.5">
+                    <input type="text" id="phoneWaInput" placeholder="Type message or /command..." class="flex-1 px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-full text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+                    <button id="phoneBtnWaSend" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full text-xs font-bold transition">
+                      Send
+                    </button>
+                  </div>
+                </div>
+
+                <!-- APP 2: 1800 VOICE CALLING PANE -->
+                <div id="phonePaneCall" class="hidden flex-1 flex flex-col h-full p-3 bg-slate-950 overflow-y-auto">
+                  <div class="text-center mb-2">
+                    <span class="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">[TOLL-FREE 1800-180-26032]</span>
+                    <div id="phoneIvrStatus" class="text-xs font-bold text-slate-300 mt-0.5">STANDBY</div>
+                  </div>
+
+                  <!-- 20 Indian Dialects Selector -->
+                  <div class="mb-2.5">
+                    <label class="text-[9px] font-mono text-slate-400 block mb-1 uppercase font-bold">Voice Dialect (20 Official Languages)</label>
+                    <select id="phoneIvrLangSelect" class="w-full text-[11px] p-1.5 rounded bg-slate-900 border border-slate-700 text-white font-medium focus:outline-none">
+                      <!-- Populated dynamically with 20 languages -->
+                    </select>
+                  </div>
+
+                  <!-- Call Display Screen -->
+                  <div class="p-2.5 bg-slate-900 rounded-xl border border-slate-800 font-mono mb-2.5">
+                    <div class="text-[10px] text-slate-400">DTMF Input Buffer:</div>
+                    <div id="phoneIvrKeyDisplay" class="text-lg font-bold text-amber-400 min-h-[24px]"></div>
+                    <div class="text-[10px] text-slate-400 mt-1">Audio Prompt Transcript:</div>
+                    <div id="phoneIvrTranscript" class="text-[11px] text-emerald-300 italic min-h-[42px] leading-relaxed">
+                      वॉइस बुकिंग शुरू करने के लिए नीचे दिए गए टोल-फ्री बटन पर कॉल करें।
+                    </div>
+                  </div>
+
+                  <!-- DTMF Dialpad Grid -->
+                  <div class="grid grid-cols-3 gap-1.5 max-w-[200px] mx-auto mb-3">
+                    <button data-val="1" class="phone-ivr-key p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">1</button>
+                    <button data-val="2" class="phone-ivr-key p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">2</button>
+                    <button data-val="3" class="phone-ivr-key p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">3</button>
+                    <button data-val="4" class="phone-ivr-key p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">4</button>
+                    <button data-val="5" class="phone-ivr-key p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">5</button>
+                    <button data-val="6" class="phone-ivr-key p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">6</button>
+                    <button data-val="7" class="phone-ivr-key p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">7</button>
+                    <button data-val="8" class="phone-ivr-key p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">8</button>
+                    <button data-val="9" class="phone-ivr-key p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">9</button>
+                    <button data-val="*" class="phone-ivr-key p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">*</button>
+                    <button data-val="0" class="phone-ivr-key p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">0</button>
+                    <button data-val="#" class="phone-ivr-key p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">#</button>
+                  </div>
+
+                  <button id="phoneBtnToggleCall" class="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow">
+                    [CALL 1800-180-26032 (FREE)]
+                  </button>
+                </div>
+
+                <!-- APP 3: SMS INBOX PANE -->
+                <div id="phonePaneSms" class="hidden flex-1 flex flex-col h-full bg-slate-950 p-2.5">
+                  <div class="p-2 bg-slate-900 rounded-xl border border-slate-800 mb-2 flex justify-between items-center text-white">
+                    <div>
+                      <div class="text-xs font-bold tracking-tight">SMS Messages</div>
+                      <div class="text-[9px] text-emerald-400 font-mono">Encrypted Carrier Push</div>
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400">DoCA Gateway</span>
+                  </div>
+
+                  <div id="phoneSmsInbox" class="flex-1 space-y-2 overflow-y-auto pr-1">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Smartphone Home Swipe Bar -->
+              <div class="flex justify-center mt-2.5">
+                <div class="w-28 h-1 bg-slate-700 rounded-full"></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MANDI OFFICER CONSOLE ==================== -->
+    <section id="tab-officer" class="tab-pane hidden space-y-6">
+      
+      <!-- Top Officer Profile & Mandi Bar -->
+      <div class="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-wrap justify-between items-center gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-cyan-100 text-cyan-900 rounded font-mono font-bold text-xs uppercase">[OFFICER TERMINAL]</span>
+            <b id="officerNameDisplay" class="text-sm text-slate-800">Inspector R. K. Sharma (Badge: LIC-742)</b>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">Assigned Station: Inward Gate &amp; Weighbridge Station #01</p>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs">
+          <div>
+            <label class="font-semibold text-slate-600 block mb-0.5">Active Station APMC</label>
+            <select id="officerMandiSelect" class="p-1.5 border border-slate-300 rounded bg-white font-bold text-slate-800">
+              <option value="2" selected>Khanna Grain Market (Punjab)</option>
+              <option value="3">Hapur Agro Mandi (Uttar Pradesh)</option>
+              <option value="1">Karnal Central APMC (Haryana)</option>
+              <option value="4">Indore Choithram Mandi (Madhya Pradesh)</option>
+              <option value="5">Nashik Lasalgaon APMC (Maharashtra)</option>
+            </select>
+          </div>
+          <button id="btnPriorityTriage" class="px-3 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg shadow transition">
+            [PRIORITY TRIAGE PRODUCE]
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Vehicle Plate & Token Search Bar (Option A + B) -->
+      <div class="p-4 bg-slate-900 text-white rounded-2xl shadow-md border border-slate-800">
+        <label class="text-xs font-bold text-cyan-300 block mb-1 uppercase tracking-wider">[VEHICLE PLATE &amp; TOKEN LOOKUP]</label>
+        <div class="flex gap-2">
+          <input type="text" id="officerSearchInput" placeholder="Search Vehicle Plate (e.g. PB-10-CD-5678) or Token ID (TKN-...)" class="flex-1 text-xs p-2.5 rounded-lg bg-slate-800 border border-slate-700 font-mono text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400" />
+          <button id="btnOfficerSearch" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs rounded-lg transition uppercase tracking-wider">
+            Search
+          </button>
+        </div>
+        <div id="officerSearchResults" class="hidden mt-3 pt-3 border-t border-slate-800"></div>
+      </div>
+
+      <!-- Mandi Intake Queue KPIs (SS4) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+          <span class="text-[11px] font-semibold text-slate-500 uppercase block">Intake Completed Today</span>
+          <b id="officerTodayDone" class="text-2xl font-black text-emerald-800 block mt-1">14 Lots</b>
+          <span class="text-[10px] text-emerald-700 font-semibold">Processed &amp; J-Forms Issued</span>
+        </div>
+        <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+          <span class="text-[11px] font-semibold text-slate-500 uppercase block">Remaining in Queue</span>
+          <b id="officerRemainingQueue" class="text-2xl font-black text-amber-700 block mt-1">6 Vehicles</b>
+          <span class="text-[10px] text-amber-700 font-semibold">Awaiting Scale &amp; Unload</span>
+        </div>
+        <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+          <span class="text-[11px] font-semibold text-slate-500 uppercase block">Currently Servicing</span>
+          <b id="officerCurrentToken" class="text-sm font-black text-cyan-800 font-mono block mt-2 truncate">#1 TKN-PB001-20260915-0018</b>
+          <span class="text-[10px] text-cyan-700 font-semibold">At Gross Weighbridge</span>
+        </div>
+        <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+          <span class="text-[11px] font-semibold text-slate-500 uppercase block">Avg Mandi Turnaround</span>
+          <b id="officerAvgTurnaround" class="text-2xl font-black text-slate-900 block mt-1">18.5 mins</b>
+          <span class="text-[10px] text-slate-500 font-semibold">Gate-in to Gate-out SLA</span>
+        </div>
+      </div>
+
+      <!-- Real-Time Mandi Intake FIFO Queue Board (SS4) -->
+      <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+          <div>
+            <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">[REAL-TIME MANDI INTAKE FIFO QUEUE]</h3>
+            <p class="text-[11px] text-slate-500">Live sequence of scheduled and arrived tractor-trolleys and trucks</p>
+          </div>
+          <button id="btnRefreshOfficerQueue" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-mono text-xs rounded border border-slate-300 transition">
+            [REFRESH QUEUE]
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase bg-slate-50">
+                <th class="py-2.5 px-3">Pos #</th>
+                <th class="py-2.5 px-3">Token No</th>
+                <th class="py-2.5 px-3">Farmer &amp; Khasra</th>
+                <th class="py-2.5 px-3">Vehicle Plate</th>
+                <th class="py-2.5 px-3">Commodity</th>
+                <th class="py-2.5 px-3">Slot Window</th>
+                <th class="py-2.5 px-3">Status</th>
+                <th class="py-2.5 px-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="officerQueueList">
+              <!-- Dynamically populated by officer_portal.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Staff Roster & Operational Requisitions Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Sub-Panel 1: Mandi Staff Management (Add/Remove Employee) -->
+        <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <div class="flex justify-between items-center mb-3">
+            <div>
+              <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">[STAFF ROSTER MANAGEMENT]</h3>
+              <p class="text-[11px] text-slate-500">Mandi field personnel, operators, and assayer assignments</p>
+            </div>
+            <button onclick="document.getElementById('addStaffModal').classList.remove('hidden')" class="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs rounded shadow transition">
+              [+ ADD EMPLOYEE]
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase bg-slate-50">
+                  <th class="py-2 px-3">Name</th>
+                  <th class="py-2 px-3">Badge ID</th>
+                  <th class="py-2 px-3">Role</th>
+                  <th class="py-2 px-3">Mobile</th>
+                  <th class="py-2 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="officerStaffList">
+                <!-- Dynamically populated by officer_portal.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-Panel 2: Requisitions & Complaints Desk -->
+        <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <div class="flex justify-between items-center mb-3">
+            <div>
+              <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">[REQUISITION &amp; COMPLAINT DESK]</h3>
+              <p class="text-[11px] text-slate-500">Operational requests dispatched to District Administration</p>
+            </div>
+            <button onclick="document.getElementById('submitReqModal').classList.remove('hidden')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs rounded shadow transition">
+              [+ NEW REQUISITION]
+            </button>
+          </div>
+
+          <div id="officerReqList" class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
+            <!-- Dynamically populated by officer_portal.js -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 3: ADMIN WAR ROOM & HIERARCHY ==================== -->
+    <section id="tab-warroom" class="tab-pane hidden space-y-6">
+      
+      <!-- Multi-Tier Administrative Jurisdiction Selector -->
+      <div class="p-4 bg-slate-900 text-white border border-slate-800 rounded-2xl shadow-lg">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
+          <div>
+            <span class="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest">[NATIONAL WAR ROOM • JURISDICTIONAL DRILLDOWN]</span>
+            <h2 class="text-base font-bold text-white tracking-tight">Pan-India Geographic Hierarchy Filter</h2>
+          </div>
+          <button id="btnRefreshWarroom" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 font-mono text-xs rounded border border-slate-700 transition">
+            [POLL ALL MANDIS]
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label class="font-bold text-slate-400 block mb-1 uppercase text-[10px]">1. State Level Manager</label>
+            <select id="adminStateFilter" class="w-full p-2 rounded bg-slate-800 border border-slate-700 text-white font-semibold">
+              <option value="ALL">All India (National Overview)</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-slate-400 block mb-1 uppercase text-[10px]">2. District Level Officer</label>
+            <select id="adminDistrictFilter" class="w-full p-2 rounded bg-slate-800 border border-slate-700 text-white font-semibold">
+              <option value="ALL">All Districts</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-slate-400 block mb-1 uppercase text-[10px]">3. Specific APMC Mandi</label>
+            <select id="adminMandiFilter" class="w-full p-2 rounded bg-slate-800 border border-slate-700 text-white font-semibold">
+              <option value="ALL">All Mandis</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Macro Government Planning KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+          <span class="text-[11px] font-semibold text-slate-500 uppercase block">Total Procurement Volume</span>
+          <b id="kpiMt" class="text-2xl font-black text-slate-900 block mt-1">14,850</b>
+          <span class="text-[10px] text-emerald-700 font-semibold">Metric Tonnes Recorded</span>
+        </div>
+        <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+          <span class="text-[11px] font-semibold text-slate-500 uppercase block">Direct Benefit Transfer</span>
+          <b id="kpiDbt" class="text-2xl font-black text-emerald-800 block mt-1">INR 3.37 Cr</b>
+          <span class="text-[10px] text-emerald-700 font-semibold">APBS Direct Bank Clearance</span>
+        </div>
+        <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+          <span class="text-[11px] font-semibold text-slate-500 uppercase block">Avg Mandi Turnaround</span>
+          <b id="kpiWait" class="text-2xl font-black text-amber-700 block mt-1">38 mins</b>
+          <span class="text-[10px] text-slate-500 font-semibold">Reduced from 36 hours</span>
+        </div>
+        <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+          <span class="text-[11px] font-semibold text-slate-500 uppercase block">Anti-Cartel Interceptions</span>
+          <b id="kpiCartel" class="text-2xl font-black text-red-600 block mt-1">19</b>
+          <span class="text-[10px] text-red-700 font-semibold">Middleman Quotas Quarantined</span>
+        </div>
+      </div>
+
+      <!-- 5-Stage PFMS Direct Benefit Transfer Clearing Pipeline (SS5) -->
+      <div class="p-4 bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-sm">
+        <div class="flex justify-between items-center mb-3">
+          <span class="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-widest">[NATIONAL PFMS DIRECT BENEFIT CLEARING LIFECYCLE]</span>
+          <span class="text-[11px] font-mono text-emerald-400 font-bold">AVG SETTLEMENT: 4.2 HOURS</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-center text-xs">
+          <div class="p-2.5 bg-slate-800 rounded-xl border border-emerald-500/40">
+            <div class="text-[10px] font-mono text-emerald-400 font-bold">STAGE 1</div>
+            <div class="font-bold text-white text-[11px] mt-0.5">J-Form Issued</div>
+            <div class="text-[10px] text-slate-400">APMC Certified</div>
+          </div>
+          <div class="p-2.5 bg-slate-800 rounded-xl border border-cyan-500/40">
+            <div class="text-[10px] font-mono text-cyan-400 font-bold">STAGE 2</div>
+            <div class="font-bold text-white text-[11px] mt-0.5">PFMS Batch</div>
+            <div class="text-[10px] text-slate-400">Treasury Sanction</div>
+          </div>
+          <div class="p-2.5 bg-slate-800 rounded-xl border border-blue-500/40">
+            <div class="text-[10px] font-mono text-blue-400 font-bold">STAGE 3</div>
+            <div class="font-bold text-white text-[11px] mt-0.5">NPCI / APBS</div>
+            <div class="text-[10px] text-slate-400">Aadhaar Bridge</div>
+          </div>
+          <div class="p-2.5 bg-slate-800 rounded-xl border border-amber-500/40">
+            <div class="text-[10px] font-mono text-amber-400 font-bold">STAGE 4</div>
+            <div class="font-bold text-white text-[11px] mt-0.5">Core Banking</div>
+            <div class="text-[10px] text-slate-400">NEFT / RTGS Dispatch</div>
+          </div>
+          <div class="p-2.5 bg-slate-800 rounded-xl border border-emerald-500/80 bg-emerald-950/20">
+            <div class="text-[10px] font-mono text-emerald-300 font-bold">STAGE 5</div>
+            <div class="font-bold text-emerald-400 text-[11px] mt-0.5">Bank Credited</div>
+            <div class="text-[10px] text-emerald-200/80">UTR SMS Push</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pan-India Hierarchical DBT Tracker Table -->
+      <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+          <div>
+            <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">[PAN-INDIA HIERARCHICAL DBT AUDIT LEDGER]</h3>
+            <p class="text-[11px] text-slate-500">Real-time status for every farmer across State, District, and Mandi</p>
+          </div>
+          <!-- Status Filter Tabs -->
+          <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+            <button data-dbt-filter="ALL" class="dbt-status-filter px-2.5 py-1 bg-slate-900 text-white rounded font-mono text-[11px] transition">ALL</button>
+            <button data-dbt-filter="BANK_CREDITED" class="dbt-status-filter px-2.5 py-1 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded font-mono text-[11px] transition">BANK_CREDITED</button>
+            <button data-dbt-filter="APBS_ROUTED" class="dbt-status-filter px-2.5 py-1 bg-blue-100 text-blue-900 border border-blue-300 rounded font-mono text-[11px] transition">APBS_ROUTED</button>
+            <button data-dbt-filter="PFMS_VALIDATED" class="dbt-status-filter px-2.5 py-1 bg-cyan-100 text-cyan-900 border border-cyan-300 rounded font-mono text-[11px] transition">PFMS_VALIDATED</button>
+            <button data-dbt-filter="SANCTIONED" class="dbt-status-filter px-2.5 py-1 bg-amber-100 text-amber-900 border border-amber-300 rounded font-mono text-[11px] transition">SANCTIONED</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase bg-slate-50">
+                <th class="py-2.5 px-3">Token No</th>
+                <th class="py-2.5 px-3">Farmer &amp; Land Record</th>
+                <th class="py-2.5 px-3">Mandi (Jurisdiction)</th>
+                <th class="py-2.5 px-3">Crop &amp; Quantity</th>
+                <th class="py-2.5 px-3">Amount</th>
+                <th class="py-2.5 px-3">Status</th>
+                <th class="py-2.5 px-3">12-Digit UTR</th>
+                <th class="py-2.5 px-3 text-right">PFMS Clearance</th>
+              </tr>
+            </thead>
+            <tbody id="adminDbtTableBody">
+              <!-- Dynamically populated by warroom_dashboard.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Operational Requisitions Review Desk -->
+      <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide mb-2">[FIELD REQUISITIONS &amp; COMPLAINTS REVIEW]</h3>
+        <p class="text-[11px] text-slate-500 mb-3">Operational escalations submitted by Mandi Secretaries requiring District Administrator authorization</p>
+        <div id="adminPendingReqsList" class="space-y-2">
+          <!-- Dynamically populated by warroom_dashboard.js -->
+        </div>
+      </div>
+
+      <!-- Live Terminal Console -->
+      <div class="p-4 bg-slate-950 text-slate-300 rounded-2xl border border-slate-800 shadow-md">
+        <div class="flex justify-between items-center mb-2 border-b border-slate-800 pb-2">
+          <span class="text-[10px] font-mono text-cyan-400 font-bold uppercase">[NATIONAL TELEMETRY &amp; ANTI-CARTEL EVENT STREAM]</span>
+          <button id="btnSimulateCartelAttack" class="px-2.5 py-1 bg-red-950 hover:bg-red-900 text-red-300 border border-red-700 font-mono text-[11px] rounded transition">
+            [SIMULATE 210 Q CARTEL OVER-QUOTA]
+          </button>
+        </div>
+        <div id="warroomTerminalLogs" class="h-36 overflow-y-auto space-y-1 text-[11px] font-mono"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 4: 1800 MULTI-LINGUAL VOICE IVR ==================== -->
+    <section id="tab-ivr" class="tab-pane hidden">
+      <div class="max-w-2xl mx-auto glass-card p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <div class="text-center mb-4">
+          <span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 rounded font-mono font-bold text-xs uppercase">[1800 TOLL-FREE HINDI &amp; 20 REGIONAL DIALECTS]</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">Interactive Voice Response (IVR) Simulator</h2>
+          <p class="text-xs text-slate-500">Simulates real phone booking for non-smartphone farmers with speech synthesis and instant SMS confirmation.</p>
+        </div>
+
+        <!-- Language Selector for 20 Indian Languages -->
+        <div class="mb-4">
+          <label class="text-xs font-bold text-slate-700 block mb-1 uppercase tracking-wide">Select Voice Synthesis Dialect (20 Official Languages)</label>
+          <select id="ivrLanguageSelect" class="w-full text-xs p-2.5 border border-slate-300 rounded-lg bg-white font-medium">
+            <!-- Dynamically populated by ivr_dialer.js with 20 Indian languages -->
+          </select>
+        </div>
+
+        <!-- Simulated Call Screen -->
+        <div class="p-4 bg-slate-900 text-white rounded-xl mb-4 font-mono">
+          <div class="flex justify-between text-xs text-slate-400 border-b border-slate-800 pb-2 mb-2">
+            <span>DIALED: 1800-180-26032</span>
+            <span id="ivrStatusDisplay" class="text-emerald-400">STANDBY</span>
+          </div>
+          <div class="text-xs text-slate-400">DTMF Input Buffer:</div>
+          <div id="ivrKeyDisplay" class="text-xl font-bold text-amber-400 min-h-[30px] my-1"></div>
+          <div class="text-xs text-slate-400">Voice Synthesis Transcript:</div>
+          <div id="ivrAudioText" class="text-xs text-emerald-300 italic min-h-[40px] mt-1">वॉइस बुकिंग शुरू करने के लिए नीचे दिए गए टोल-फ्री नंबर पर कॉल करें।</div>
+        </div>
+
+        <!-- DTMF Keypad Grid -->
+        <div class="grid grid-cols-3 gap-2 max-w-xs mx-auto mb-4">
+          <button data-val="1" class="ivr-key p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-sm transition">1</button>
+          <button data-val="2" class="ivr-key p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-sm transition">2</button>
+          <button data-val="3" class="ivr-key p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-sm transition">3</button>
+          <button data-val="4" class="ivr-key p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-sm transition">4</button>
+          <button data-val="5" class="ivr-key p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-sm transition">5</button>
+          <button data-val="6" class="ivr-key p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-sm transition">6</button>
+          <button data-val="7" class="ivr-key p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-sm transition">7</button>
+          <button data-val="8" class="ivr-key p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-sm transition">8</button>
+          <button data-val="9" class="ivr-key p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-sm transition">9</button>
+          <button data-val="*" class="ivr-key p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-sm transition">*</button>
+          <button data-val="0" class="ivr-key p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-sm transition">0</button>
+          <button data-val="#" class="ivr-key p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-sm transition">#</button>
+        </div>
+
+        <button id="btnIvrCall" class="w-full py-3 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow">
+          [CALL 1800-180-26032 (FREE)]
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: MANDI GATE & BOOM BARRIER ==================== -->
+    <section id="tab-gate" class="tab-pane hidden">
+      <div class="max-w-2xl mx-auto glass-card p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <div class="text-center mb-4">
+          <span class="px-2 py-0.5 bg-cyan-100 text-cyan-900 rounded font-mono font-bold text-xs uppercase">[MANDI INWARD GATE CONTROLLER]</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">Boom Barrier Automated Check-In Terminal</h2>
+          <p class="text-xs text-slate-500">Validates slot arrival tolerance (+/- 45 mins grace) and actuates physical servo barrier.</p>
+        </div>
+
+        <!-- Boom Barrier Graphic Mockup -->
+        <div class="boom-barrier-container mb-4">
+          <div class="boom-barrier-post"></div>
+          <div class="boom-barrier-arm"></div>
+          <div class="boom-barrier-status" id="gateStatusLed">BARRIER CLOSED</div>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="font-semibold text-slate-600 block mb-1">Mandi Terminal Location</label>
+            <select id="gateMandiSelect" class="w-full p-2 border border-slate-300 rounded bg-white font-medium">
+              <option value="MANDI-PB-001">Khanna Grain Market (Gate 01)</option>
+              <option value="MANDI-HR-001">Karnal Central APMC (North Gate)</option>
+              <option value="MANDI-UP-001">Hapur Agro Mandi (Weighbridge Gate)</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 block mb-1">Scan or Enter Token ID</label>
+            <input type="text" id="gateTokenInput" value="TKN-PB001-20260915-0018" class="w-full p-2 border border-slate-300 rounded font-mono font-bold uppercase" />
+          </div>
+          <button id="btnGateCheckIn" class="w-full py-3 bg-cyan-700 hover:bg-cyan-800 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow">
+            [VERIFY TOKEN &amp; OPEN BARRIER]
+          </button>
+        </div>
+
+        <div id="gateResultCard" class="hidden mt-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: WEIGHBRIDGE CONSOLE ==================== -->
+    <section id="tab-weighbridge" class="tab-pane hidden">
+      <div class="max-w-3xl mx-auto glass-card p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <div class="text-center mb-4">
+          <span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 rounded font-mono font-bold text-xs uppercase">[EDGE IOT WEIGHBRIDGE]</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">Dual RS-232 Scale &amp; NIR Moisture Assay</h2>
+          <p class="text-xs text-slate-500">Captures gross and tare streams directly from industrial scales with automatic statutory dockage deductions.</p>
+        </div>
+
+        <!-- Scale LED Displays -->
+        <div class="grid grid-cols-3 gap-3 p-4 bg-slate-900 text-white rounded-xl mb-4 font-mono text-center">
+          <div>
+            <div class="text-[10px] text-slate-400 uppercase">Gross Weight</div>
+            <div id="ledGrossDisplay" class="text-lg font-bold text-cyan-300">12,500.00 kg</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400 uppercase">Tare Weight</div>
+            <div id="ledTareDisplay" class="text-lg font-bold text-slate-300">7,500.00 kg</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400 uppercase">Certified Net</div>
+            <div id="ledNetDisplay" class="text-lg font-bold text-emerald-400">5,000.00 kg</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <label class="font-semibold text-slate-600 block mb-1">Target Token ID</label>
+            <input type="text" id="wbTokenInput" value="TKN-PB001-20260915-0018" class="w-full p-2 border border-slate-300 rounded font-mono font-bold uppercase" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 block mb-1">NIR Moisture Sensor Reading (<span id="wbMoistureVal">11.8%</span>)</label>
+            <input type="range" id="wbMoistureSlider" min="8.0" max="18.0" step="0.1" value="11.8" class="w-full mt-2" />
+            <div class="flex justify-between items-center mt-1">
+              <span id="wbGradeBadge" class="px-2 py-0.5 bg-green-100 text-green-800 font-bold rounded text-[10px]">GRADE A FAQ (Zero deduction)</span>
+            </div>
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 block mb-1">Simulated Gross Weight (kg)</label>
+            <input type="number" id="wbGrossInput" value="12500.0" step="50" class="w-full p-2 border border-slate-300 rounded font-bold" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 block mb-1">Simulated Tare Weight (kg)</label>
+            <input type="number" id="wbTareInput" value="7500.0" step="50" class="w-full p-2 border border-slate-300 rounded font-bold" />
+          </div>
+        </div>
+
+        <div class="flex gap-3 mt-5">
+          <button id="btnProcessWeighment" class="flex-1 py-3 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow">
+            [CERTIFY SCALE TELEMETRY VIA RS-232]
+          </button>
+          <button id="btnIssueJForm" class="hidden px-5 py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow">
+            [ISSUE DIGITAL FORM-J]
+          </button>
+        </div>
+
+        <div id="wbSummaryCard" class="hidden mt-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: 3D MANDI TWIN ==================== -->
+    <section id="tab-3d" class="tab-pane hidden space-y-4">
+      <div class="glass-card p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
+          <div>
+            <span class="px-2 py-0.5 bg-indigo-100 text-indigo-900 rounded font-mono font-bold text-xs uppercase">[THREE.JS WEBGL • SPATIAL TWIN]</span>
+            <h2 class="text-base font-bold text-slate-900 mt-1">3D Mandi Cyber-Physical Spatial Digital Twin</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="mandi3dStageStatus" class="px-3 py-1 bg-slate-900 text-emerald-400 font-mono font-bold text-xs rounded-lg border border-slate-700">
+              [ACTIVE STAGE] 1. Entrance Gate &amp; Boom Barrier
+            </span>
+            <button id="btn3dAutoCycle" class="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs rounded-lg transition shadow">
+              [AUTO CYCLE YARD]
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage Navigation Buttons -->
+        <div class="flex flex-wrap gap-2 mb-4 p-2.5 bg-slate-100 rounded-xl border border-slate-200 text-xs font-semibold">
+          <span class="font-mono text-[11px] font-bold text-slate-600 uppercase self-center px-1">Teleport Tractor:</span>
+          <button data-3d-stage="0" class="px-3 py-1.5 bg-white hover:bg-slate-200 text-slate-800 rounded border border-slate-300 transition shadow-sm">
+            1. Entrance &amp; Boom
+          </button>
+          <button data-3d-stage="1" class="px-3 py-1.5 bg-white hover:bg-slate-200 text-slate-800 rounded border border-slate-300 transition shadow-sm">
+            2. Gross Scale Lane 01
+          </button>
+          <button data-3d-stage="2" class="px-3 py-1.5 bg-white hover:bg-slate-200 text-slate-800 rounded border border-slate-300 transition shadow-sm">
+            3. Unloading &amp; NIR Assay Bay
+          </button>
+          <button data-3d-stage="3" class="px-3 py-1.5 bg-white hover:bg-slate-200 text-slate-800 rounded border border-slate-300 transition shadow-sm">
+            4. Tare Scale Lane 02
+          </button>
+          <button data-3d-stage="4" class="px-3 py-1.5 bg-white hover:bg-slate-200 text-slate-800 rounded border border-slate-300 transition shadow-sm">
+            5. Mandi Exit Gate
+          </button>
+        </div>
+
+        <div class="w-full h-[520px] rounded-xl overflow-hidden border border-slate-300 bg-slate-950 relative">
+          <div id="threeMandiContainer" class="w-full h-full"></div>
+          <canvas id="threeMandiCanvas" class="hidden"></canvas>
+        </div>
+        <p class="text-xs text-slate-500 mt-2 font-mono text-center">Interactive Controls: Drag mouse with Left-Click to rotate 360° • Mouse wheel to zoom in/out • Click buttons above to lerp tractor-trolley.</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: GIS QUEUE RADAR ==================== -->
+    <section id="tab-radar" class="tab-pane hidden">
+      <div class="glass-card p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+          <div>
+            <span class="px-2 py-0.5 bg-blue-100 text-blue-900 rounded font-mono font-bold text-xs uppercase">[LEAFLET GIS RADAR]</span>
+            <h2 class="text-base font-bold text-slate-900 mt-1">National APMC Queue Load &amp; Geofence Radar</h2>
+          </div>
+          <button id="btnToggleSurge" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs rounded shadow transition">
+            Trigger Congestion Surge
+          </button>
+        </div>
+        <div id="leafletRadarMap" class="w-full h-[520px] rounded-xl border border-slate-300"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 9: WHATSAPP BOT ==================== -->
+    <section id="tab-whatsapp" class="tab-pane hidden">
+      <div class="max-w-md mx-auto glass-card p-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <div class="p-3 bg-emerald-900 text-white rounded-xl mb-3 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase">[AGRISETU ANNADATA BOT]</div>
+            <div class="text-[10px] text-emerald-300">WhatsApp Cloud API Webhook Simulator</div>
+          </div>
+          <span class="px-2 py-0.5 bg-emerald-700 text-[10px] rounded font-mono">ONLINE</span>
+        </div>
+        <div id="waChatBody" class="h-80 overflow-y-auto p-2 space-y-2 border border-slate-200 rounded-lg bg-slate-50 text-xs">
+          <!-- WhatsApp dialog dynamically handled -->
+        </div>
+        <div class="flex gap-2 mt-3">
+          <input type="text" id="waChatInput" placeholder="Type /book wheat 25 or /status..." class="flex-1 p-2 text-xs border border-slate-300 rounded" />
+          <button id="btnWaSend" class="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs rounded transition shadow">
+            Send
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modals: Add Staff & Submit Requisition -->
+  <!-- 1. Add Staff Modal -->
+  <div id="addStaffModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-sm font-bold text-slate-900 uppercase mb-3">[ADD NEW MANDI EMPLOYEE]</h3>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-semibold text-slate-600 block mb-1">Employee Full Name</label>
+          <input type="text" id="staffNameInput" class="w-full p-2 border border-slate-300 rounded text-slate-800 font-medium" placeholder="e.g. Gurminder Singh" />
+        </div>
+        <div>
+          <label class="font-semibold text-slate-600 block mb-1">Duty Role</label>
+          <select id="staffRoleSelect" class="w-full p-2 border border-slate-300 rounded bg-white font-medium">
+            <option value="Scale Operator">Scale Operator (Weighbridge)</option>
+            <option value="Quality Assayer">Quality Assayer (NIR Moisture)</option>
+            <option value="Gatekeeper">Gatekeeper (Boom Barrier)</option>
+            <option value="Security Officer">Security Officer (Traffic Control)</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-semibold text-slate-600 block mb-1">Badge ID</label>
+          <input type="text" id="staffBadgeInput" class="w-full p-2 border border-slate-300 rounded font-mono font-bold uppercase" placeholder="e.g. STF-KHN-05" />
+        </div>
+        <div>
+          <label class="font-semibold text-slate-600 block mb-1">Mobile Number</label>
+          <input type="text" id="staffMobileInput" class="w-full p-2 border border-slate-300 rounded font-mono" placeholder="10-digit mobile" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 mt-5 pt-3 border-t border-slate-100 text-xs font-bold">
+        <button onclick="document.getElementById('addStaffModal').classList.add('hidden')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded transition">Cancel</button>
+        <button id="btnAddStaffSubmit" class="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white rounded transition shadow">[ASSIGN STAFF MEMBER]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Submit Requisition Modal -->
+  <div id="submitReqModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-sm font-bold text-slate-900 uppercase mb-3">[SUBMIT MANDI REQUISITION OR COMPLAINT]</h3>
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-semibold text-slate-600 block mb-1">Category</label>
+            <select id="reqCategorySelect" class="w-full p-2 border border-slate-300 rounded bg-white font-medium">
+              <option value="Equipment / Scale">Equipment / Scale Calibration</option>
+              <option value="Security / Staff">Security / Staff Reinforcement</option>
+              <option value="Storage / Silo">Storage / Silo Buffer Overflow</option>
+              <option value="Complaint">Vigilance Complaint (Cartel/Traffic)</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 block mb-1">Priority Level</label>
+            <select id="reqPrioritySelect" class="w-full p-2 border border-slate-300 rounded bg-white font-medium font-bold">
+              <option value="HIGH">High Priority</option>
+              <option value="CRITICAL">Critical Emergency</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="LOW">Low</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="font-semibold text-slate-600 block mb-1">Subject</label>
+          <input type="text" id="reqSubjectInput" class="w-full p-2 border border-slate-300 rounded font-medium" placeholder="Brief requisition headline" />
+        </div>
+        <div>
+          <label class="font-semibold text-slate-600 block mb-1">Detailed Operational Justification</label>
+          <textarea id="reqDescInput" rows="3" class="w-full p-2 border border-slate-300 rounded font-medium" placeholder="Explain requirements for District Administrator authorization..."></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 mt-5 pt-3 border-t border-slate-100 text-xs font-bold">
+        <button onclick="document.getElementById('submitReqModal').classList.add('hidden')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded transition">Cancel</button>
+        <button id="btnSubmitReqSubmit" class="px-4 py-2 bg-slate-900 hover:bg-black text-white rounded transition shadow">[DISPATCH TO DISTRICT ADMIN]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Form-J PDF Preview -->
+  <div id="formJModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="p-3 bg-slate-900 text-white flex justify-between items-center text-xs">
+        <div>
+          <b class="text-sm font-bold">[DIGITAL FORM-J CERTIFICATE]</b>
+          <span class="ml-2 text-emerald-400 font-mono">APMC Rule 24(1) • SHA-256 Cryptographically Sealed</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="btnDownloadFormJPdf" href="#" target="_blank" class="px-3 py-1 bg-emerald-700 hover:bg-emerald-800 text-white rounded text-xs font-bold transition">
+            [DOWNLOAD PDF]
+          </a>
+          <button id="btnCloseFormJModal" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-white rounded font-mono text-xs">
+            [CLOSE]
+          </button>
+        </div>
+      </div>
+      <iframe id="formJPdfIframe" class="w-full flex-1 border-none bg-slate-100"></iframe>
+    </div>
+  </div>
+
+  <!-- Master JavaScript Modules -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

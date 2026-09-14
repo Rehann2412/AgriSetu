@@ -1,0 +1,162 @@
+/* AgriSetu Web - Unified Design System */
+:root {
+  --saffron: #FF671F;
+  --saffron-light: #FFF4EC;
+  --saffron-border: #FFD2B8;
+  --green: #046A38;
+  --green-light: #EBF7EE;
+  --green-border: #99DDB0;
+  --navy: #06038D;
+  --navy-light: #EEF0FD;
+  --slate-900: #0F172A;
+  --slate-800: #1E293B;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748B;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  --slate-50: #F8FAFC;
+  --wa-teal: #128C7E;
+  --wa-teal-dark: #075E54;
+  --wa-green: #25D366;
+  --wa-bg: #EFEAE2;
+  --led-green: #00FF66;
+  --led-bg: #0A1A0F;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #F8FAFC;
+  color: var(--slate-900);
+}
+
+.gov-ribbon {
+  height: 4px;
+  background: linear-gradient(90deg, #FF671F 0%, #FF671F 33.3%, #FFFFFF 33.3%, #FFFFFF 66.6%, #046A38 66.6%, #046A38 100%);
+}
+
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.glass-card:hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.boarding-pass {
+  background: #FFFFFF;
+  border: 2px dashed #CBD5E1;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.boarding-pass::before, .boarding-pass::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: #F8FAFC;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 2px dashed #CBD5E1;
+  z-index: 2;
+}
+.boarding-pass::before { left: -14px; }
+.boarding-pass::after { right: -14px; }
+
+.led-box {
+  background-color: var(--led-bg);
+  color: var(--led-green);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0, 255, 102, 0.6);
+  border: 3px solid #1E293B;
+  border-radius: 8px;
+}
+
+.boom-barrier-pole {
+  width: 14px;
+  height: 80px;
+  background: #475569;
+  border-radius: 4px;
+  position: relative;
+}
+.boom-barrier-arm {
+  position: absolute;
+  bottom: 12px;
+  left: 7px;
+  width: 140px;
+  height: 10px;
+  background: repeating-linear-gradient(45deg, #DC2626, #DC2626 12px, #FFFFFF 12px, #FFFFFF 24px);
+  border-radius: 3px;
+  transform-origin: 5px 5px;
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.boom-barrier-arm.open {
+  transform: rotate(-85deg);
+}
+
+.phone-bezel {
+  width: 360px;
+  height: 640px;
+  border: 10px solid #1E293B;
+  border-radius: 36px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  background: var(--wa-bg);
+  overflow: hidden;
+  position: relative;
+}
+.phone-notch {
+  width: 130px;
+  height: 16px;
+  background: #1E293B;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  margin: 0 auto;
+}
+
+.step-connector {
+  position: relative;
+}
+.step-connector::after {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 36px;
+  bottom: -8px;
+  width: 2px;
+  background: #E2E8F0;
+  z-index: 1;
+}
+.step-connector.completed::after {
+  background: var(--green);
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F1F5F9; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* Mobile viewport optimizations */
+@media (max-width: 640px) {
+  .phone-frame {
+    max-width: 100% !important;
+    border-width: 3px !important;
+    border-radius: 24px !important;
+    padding: 8px !important;
+  }
+  .tab-btn {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    font-size: 11px !important;
+  }
+}
+
