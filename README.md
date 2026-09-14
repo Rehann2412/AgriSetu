@@ -11,7 +11,7 @@
 ### Windows:
 Double-click `run_agrisetu_web.bat` or run in terminal:
 ```cmd
-c:\Users\Lenovo\Downloads\SIH\AgriSetu Web\run_agrisetu_web.bat
+
 ```
 This single command automatically:
 1. Verifies Python 3.10+
@@ -101,7 +101,8 @@ This single command automatically:
    - Animated 3D tractor-trolley moving between stages.
 
 7. 🗺️ **GIS Queue Radar (Leaflet.js)**:
-   - National map of mandis (Haryana, Punjab, UP, Rajasthan, AP) color-coded by Erlang-C utilization ($ho$).
+   - National map of mandis (Haryana, Punjab, UP, Rajasthan, AP) color-coded by Erlang-C utilization ($
+ho$).
    - Dynamic Haversine sub-25 km congestion diversion routes.
 
 8. 🏛️ **DoCA Central War Room**:
