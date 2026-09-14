@@ -3,7 +3,9 @@
  * Supports zero-config fallback for Vercel static deployments and local Python backends.
  * Strict Zero-Emoji Policy.
  */
-const API_BASE = window.location.origin + "/api/v1";
+const API_BASE = (window.location.origin.includes("localhost") || window.location.origin.includes("127.0.0.1"))
+  ? window.location.origin + "/api/v1"
+  : window.location.origin + "/v1";
 const WS_BASE = (window.location.protocol === "https:" ? "wss://" : "ws://") + window.location.host + "/ws/queue";
 
 // Baseline 14-State Pan-India APMC Mandi Registry

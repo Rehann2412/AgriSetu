@@ -1,6 +1,7 @@
 """
 Slot Booking, Token Headway & Live Mandi Telemetry Router
 """
+import hashlib
 import random
 from datetime import datetime, date, timedelta
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -70,11 +71,12 @@ async def book_slot(payload: SlotBookRequest, db: Session = Depends(get_db)):
         khasra_data = CadastralSentinel.lookup_khasra(payload.farmer_id) or {}
         st_name = khasra_data.get("state", "Punjab")
         acres = khasra_data.get("acres", 6.5)
+        f_rand = random.randint(100000, 999999)
         farmer = Farmer(
-            farmer_id=f"FRM-{datetime.utcnow().strftime('%Y%m%d%H%M%S')}",
-            aadhaar_hash=hashlib.sha256(payload.farmer_id.encode()).hexdigest(),
+            farmer_id=f"FRM-{datetime.utcnow().strftime('%Y%m%d%H%M%S')}-{f_rand}",
+            aadhaar_hash=hashlib.sha256(f"{payload.farmer_id}-{f_rand}".encode()).hexdigest(),
             name=khasra_data.get("owner", f"Kisan {payload.farmer_id}"),
-            mobile="9876543210",
+            mobile=f"9876{f_rand:06d}",
             state=st_name,
             district=khasra_data.get("district", "APMC Central District"),
             village=khasra_data.get("village", "Tehsil Gram"),
@@ -83,7 +85,7 @@ async def book_slot(payload: SlotBookRequest, db: Session = Depends(get_db)):
             crop_type=payload.crop_type,
             bank_name="State Bank of India",
             bank_ifsc="SBIN0001234",
-            bank_account_no="30123456789"
+            bank_account_no=f"30{f_rand}45678"
         )
         db.add(farmer)
         db.commit()
