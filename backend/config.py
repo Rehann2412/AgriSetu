@@ -7,8 +7,16 @@ from pathlib import Path
 
 BACKEND_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BACKEND_DIR.parent
-FRONTEND_DIR = PROJECT_ROOT / "frontend"
-GENERATED_JFORMS_DIR = BACKEND_DIR / "generated_jforms"
+FRONTEND_DIR = PROJECT_ROOT / "public" if (PROJECT_ROOT / "public").exists() else PROJECT_ROOT / "frontend"
+
+# Serverless environment (Vercel) uses writable /tmp directory
+if os.environ.get("VERCEL"):
+    GENERATED_JFORMS_DIR = Path("/tmp") / "generated_jforms"
+    DB_PATH = Path("/tmp") / "agrisetu_v5.db"
+else:
+    GENERATED_JFORMS_DIR = BACKEND_DIR / "generated_jforms"
+    DB_NAME = "agrisetu_v5.db"
+    DB_PATH = BACKEND_DIR / DB_NAME
 
 GENERATED_JFORMS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -16,9 +24,6 @@ GENERATED_JFORMS_DIR.mkdir(parents=True, exist_ok=True)
 HOST = "0.0.0.0"
 PORT = int(os.environ.get("PORT", 8006))
 
-# SQLite Database with WAL mode
-DB_NAME = "agrisetu_v5.db"
-DB_PATH = BACKEND_DIR / DB_NAME
 DATABASE_URL = f"sqlite:///{DB_PATH.as_posix()}"
 
 ALLOWED_ORIGINS = [

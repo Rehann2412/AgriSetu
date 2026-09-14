@@ -1,0 +1,10 @@
+.git
+.gitignore
+*.db
+*.bat
+*.png
+__pycache__
+backend/__pycache__
+backend/routers/__pycache__
+backend/models/__pycache__
+backend/engines/__pycache__

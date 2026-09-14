@@ -89,8 +89,9 @@ export class WarroomDashboard {
     if (!this.stateSelect) return;
     try {
       const res = await API.getStates();
+      const list = (res && Array.isArray(res.data)) ? res.data : [];
       this.stateSelect.innerHTML = `<option value="ALL">All India (National Overview)</option>` +
-        res.data.map(s => `<option value="${s.state}">${s.state} (${s.mandi_count} Mandis)</option>`).join("");
+        list.map(s => `<option value="${s.state}">${s.state} (${s.mandi_count} Mandis)</option>`).join("");
     } catch (e) {
       console.error("Error loading states", e);
     }
@@ -106,8 +107,9 @@ export class WarroomDashboard {
 
     try {
       const res = await API.getDistricts(state);
+      const list = (res && Array.isArray(res.data)) ? res.data : [];
       this.districtSelect.innerHTML = `<option value="ALL">All Districts in ${state}</option>` +
-        res.data.map(d => `<option value="${d.district}">${d.district}</option>`).join("");
+        list.map(d => `<option value="${d.district}">${d.district}</option>`).join("");
       await this.populateMandis(state, "ALL");
     } catch (e) {
       console.error("Error loading districts", e);
@@ -118,8 +120,9 @@ export class WarroomDashboard {
     if (!this.mandiSelect) return;
     try {
       const res = await API.getMandis(state, district);
+      const list = (res && Array.isArray(res.data)) ? res.data : [];
       this.mandiSelect.innerHTML = `<option value="ALL">All Mandis</option>` +
-        res.data.map(m => `<option value="${m.name}">${m.name} (${m.code})</option>`).join("");
+        list.map(m => `<option value="${m.name}">${m.name} (${m.code})</option>`).join("");
     } catch (e) {
       console.error("Error loading mandis", e);
     }

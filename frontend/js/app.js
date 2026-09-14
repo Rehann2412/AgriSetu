@@ -101,8 +101,14 @@ class App {
         }
       }, 150);
     }
-    if (tabId === "radar" && !this.gisRadar) {
-      setTimeout(() => { this.gisRadar = new MandiGISRadar("leafletRadarMap"); }, 100);
+    if (tabId === "radar") {
+      setTimeout(() => {
+        if (!this.gisRadar) {
+          this.gisRadar = new MandiGISRadar("leafletRadarMap");
+        } else if (this.gisRadar.map) {
+          this.gisRadar.map.invalidateSize();
+        }
+      }, 100);
     }
     if (tabId === "officer" && this.officer) {
       this.officer.loadQueue();

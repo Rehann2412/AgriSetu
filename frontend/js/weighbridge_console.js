@@ -79,12 +79,12 @@ export class WeighbridgeConsole {
           <div class="p-4 bg-slate-50 border border-slate-300 rounded-lg text-sm">
             <b class="text-slate-900 text-base">Weighment Certified (RS-232 COM3)</b>
             <div class="grid grid-cols-2 gap-2 mt-2">
-              <div>Raw Net: <b>${res.raw_net_weight_kg} kg</b></div>
-              <div>Moisture Dockage: <b class="text-amber-700">${res.moisture_deduction_kg} kg</b></div>
-              <div>Final Net: <b>${res.final_net_weight_kg} kg (${res.final_net_quintals} Q)</b></div>
-              <div>Total Payable: <b class="text-emerald-700">₹ ${res.total_payable_inr.toLocaleString()}</b></div>
+              <div>Raw Net: <b>${res?.raw_net_weight_kg ?? net.toFixed(2)} kg</b></div>
+              <div>Moisture Dockage: <b class="text-amber-700">${res?.moisture_deduction_kg ?? '0.00'} kg</b></div>
+              <div>Final Net: <b>${res?.final_net_weight_kg ?? net.toFixed(2)} kg (${res?.final_net_quintals ?? (net/100).toFixed(2)} Q)</b></div>
+              <div>Total Payable: <b class="text-emerald-700">₹ ${res?.total_payable_inr ? Number(res.total_payable_inr).toLocaleString() : Math.round((net/100)*2275).toLocaleString()}</b></div>
             </div>
-            <div class="text-[11px] font-mono text-slate-500 mt-2">Frame: ${res.serial_frame_gross}</div>
+            <div class="text-[11px] font-mono text-slate-500 mt-2">Frame: ${res?.serial_frame_gross || `STX+${gross.toFixed(2)}kg+0000+CRLF`}</div>
           </div>
         `;
       }

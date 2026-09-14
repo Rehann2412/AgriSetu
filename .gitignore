@@ -1,2 +1,10 @@
 /run_agrisetu_v5.bat
 /run_agrisetu_web.bat
+__pycache__/
+*.pyc
+*.db
+*.db-shm
+*.db-wal
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
